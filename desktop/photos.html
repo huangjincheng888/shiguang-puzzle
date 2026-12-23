@@ -1,0 +1,12 @@
+<section id=personal class=page hidden>
+<div class=row><h2>私人照片盲盒</h2><button class=pieces onclick="settings('newOpts')"></button></div>
+<div id=linked>
+<div class="row"><b id=directory>从自己的相册里，抽一段回忆</b><span>仅本机 · 只读</span></div>
+<p id=detail>关联一个照片文件夹，包含子文件夹。下次打开就能继续抽。</p>
+<button class="primary wide" id=draw>关联照片文件夹</button>
+<div id=manage class="row" hidden><button id=five>预抽 5 局</button><button id=rescan>重新扫描</button><button id=change>换文件夹</button><button id=unlink>解除关联</button></div>
+<small>记住路径，不复制整库。每局会保存拼图图片和进度。解除关联后，已有存档仍保留。</small>
+</div>
+<div class=row><h3>本机图库</h3><button onclick="randomLocal()" id=local>私人库盲抽</button></div>
+<div class=grid><label>＋ 导入照片<input id=files type=file multiple accept="image/*" hidden></label><button id=bulk>＋ 导入整个文件夹</button></div>
+<small id=statusText role=status>导入会保存缩小后的副本和名称。大图库建议使用上方的关联功能。</small>

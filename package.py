@@ -10,7 +10,7 @@ def uri(name):
  ext=name.split('.')[-1]
  return 'data:'+('audio/mpeg' if ext=='mp3' else 'image/'+ext)+';base64,'+base64.b64encode((d/name).read_bytes()).decode()
 html=(d/'index.html').read_text(encoding='utf8')
-html=re.sub('<a [^>]*download[^>]*>[^<]*</a>|<link rel="manifest"[^>]*>','',html)
+html=re.sub('<a [^>]*target="_blank"[^>]*>[^<]*</a>|<a [^>]*download[^>]*>[^<]*</a>|<link rel="manifest"[^>]*>','',html)
 html=re.sub('let extras=await Promise.all.*','let extras=[]',html)
 for f in assets:
  if f=='icon192.png':continue
