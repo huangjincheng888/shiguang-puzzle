@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN data-release="06-2"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta http-equiv=Content-Security-Policy content="default-src 'self'; img-src 'self' blob: data:; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; object-src 'none'; form-action 'none'"><meta name="apple-mobile-web-app-title" content="拾光拼图"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7f3e9"><link rel="manifest" href="./game.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel=icon href="icon.png"><title>拾光拼图</title>
+<!doctype html><html lang=zh-CN data-release="06-3"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta http-equiv=Content-Security-Policy content="default-src 'self'; img-src 'self' blob: data:; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; object-src 'none'; form-action 'none'"><meta name="apple-mobile-web-app-title" content="拾光拼图"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7f3e9"><link rel="manifest" href="./game.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel=icon href="icon.png"><title>拾光拼图</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f7f3e9;color:#233f3c;font:15px system-ui;overscroll-behavior:none}main{max-width:660px;margin:auto;padding: max(20px,env(safe-area-inset-top)) 20px 40px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2{font: bold 26px Georgia,serif;letter-spacing:3px;margin:8px 0}small,p{color:#657773;font-size:13px;line-height:1.6}button,select,label{border:1px solid #d7dbd1;border-radius:14px;background:#fffcf5;color:inherit;font:inherit;cursor:pointer;padding:12px;display:inline-block;text-align:center;touch-action:manipulation}button:active,label:active{transform:scale(.97)}.primary{background:#184d47;color:white;border:none}.wide{width:100%;margin-top:10px;padding:16px;font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}figure{position:relative;margin:20px 0;border-radius:22px;overflow:hidden;background:#163c40;color:white}figure canvas{width:100%;display:block}figcaption{position:absolute;bottom:0;width:100%;padding:34px 20px 18px;background:linear-gradient(transparent,#102f35d9)}figcaption button{border:0;border-radius:30px;color:#204b47}summary{padding:16px 0;cursor:pointer;font-weight:600}details{border-top:1px solid #ddd9cd;margin-top:16px}#play{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}[hidden]{display:none!important}nav{padding:9px;justify-content:space-evenly;flex-wrap:wrap}nav button,nav select{padding:9px;font-size:14px}#board{flex:1;min-height:0;width:100%;touch-action:none;background:#cedbd2;background-image:radial-gradient(#244d4420 .8px,transparent .9px);background-size:14px 14px}#tray{display:flex;overflow-x:auto;background:#fffaf1;padding:6px;min-height:88px;gap:6px}#tray canvas{width:78px;height:78px;flex:none;touch-action:pan-x}#toast{position:fixed;bottom:22%;left:50%;transform:translateX(-50%);border-radius:18px;padding:12px 16px;background:#173b39;color:white;pointer-events:none;width:max-content;max-width:92vw}dialog{border:0;border-radius:20px;width:min(92%,500px);color:inherit;background:#faf6ef}dialog::backdrop{background:#112d2dc4}#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#photos img{width:100%;height:90px;object-fit:cover;border-radius:9px}#photos button{padding:5px;font-size:13px}#gallery button{width:100%;margin:4px 0}b{color:#b04c31}
 body.gaming{position:fixed;inset:0;overflow:hidden;touch-action:manipulation}
@@ -170,6 +170,49 @@ main#home{padding-left:18px;padding-right:18px}
 <div id=tabs><button onclick="go(0)">拼图馆</button><button onclick="go(1)">我的照片</button><button onclick="go(2)">拼图记录<span id=dot hidden></span></button></div>
 <div class=gear><button aria-label="声音" title="声音" onclick="settings('voice')" data-i=volume></button><button aria-label="设置" onclick="settings('prefs')" data-i=settings></button></div></header>
 <section id=feature>
+<!--mobile-guide-->
+<style>
+#pocket{margin:0 auto 16px;max-width:680px;background:#e3efe7;color:#184e45;border-radius:14px;padding:0 14px;text-align:left}
+#pocket summary{display:flex;align-items:center;gap:9px;list-style:none;min-height:46px;font-size:14px;font-weight:650}
+#pocket summary::-webkit-details-marker{display:none}
+#pocket summary:after{content:'查看 ›';margin-left:auto;white-space:nowrap;font-size:13px}
+#pocket[open] summary:after{content:'收起 ︿'}
+#pocket svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+#pocket .steps{padding:0 0 13px;border-top:1px solid #18584a22;font-size:14px;line-height:1.6}
+#pocket p{margin:9px 0;color:#274e48;font-size:14px;line-height:1.55}
+#pocket button{font-size:14px;padding:9px 14px;min-height:42px;border-radius:11px}
+#pocket small{display:block;color:#46645e;font-size:13px;line-height:1.55}
+#pocket input{width:100%;user-select:text;-webkit-user-select:text;display:block;font-size:16px;padding:8px;margin-top:8px}
+#pocket [hidden]{display:none!important}
+#pocket .step{display:flex;gap:8px;margin:10px 0}
+#pocket .step i{font:600 13px/22px system-ui;background:#fffaf0;border-radius:50%;width:22px;height:22px;flex:none;text-align:center}
+</style>
+<details id=pocket hidden>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M12 8v8m-4-4h8"/></svg><span id=pocketTitle>添加到主屏幕，离线玩</span></summary>
+<div class=steps>
+<div id=fromChat hidden>
+<p id=chatMenu></p>
+<small id=copyHint>没有这个选项？复制链接后，在浏览器地址栏粘贴并打开。</small>
+<p><button id=copyGame class=primary>复制游戏链接</button></p>
+<small id=copyState role=status></small>
+<input id=copyField readonly hidden aria-label="游戏网址">
+</div>
+<div id=appleSteps hidden>
+<div class=step><i>1</i><span>在 Safari 点「页面菜单」或「…」→「共享」。看到 <svg viewBox="0 0 24 24" aria-label="共享"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg> 时可直接点它。</span></div>
+<div class=step><i>2</i><span>向下滑，点「添加到主屏幕」。<small>找不到？滑到底部，点「编辑操作」把它加回来。</small></span></div>
+<div class=step><i>3</i><span>如有「作为网页 App 打开」，请开启，再点「添加」。</span></div>
+</div>
+<div id=androidSteps hidden>
+<p>在 Chrome 点右上角「⋮」，找「安装并创建快捷方式」或「添加到主屏幕」，按提示安装。</p>
+<button class=primary id=nativeInstall hidden>安装拾光拼图</button>
+</div>
+<small id=afterAdd>添加后，联网点开主屏幕上的「拾光拼图」，等页面显示「已缓存」再断网试开。建议从主屏幕图标进入后再开局，微信里的记录可能不会跟过来。</small>
+<div id=fromHome hidden>
+<p id=cacheInfo role=status>首次使用请保持联网，正在检查离线所需的游戏和素材。</p>
+<button id=cacheRetry>重新检查</button>
+</div>
+</div></details>
+<!--/mobile-guide-->
 <div id=hero>
 <div id=picture><canvas id=poster width=1500 height=1000></canvas><canvas id=loosePic width=395 height=395></canvas><button class=glass data-i=expand onclick="see()" aria-label="查看插画"></button></div>
 <div id=aside>
@@ -400,10 +443,13 @@ async function checkOffline(manual=false){
  if(location.protocol==='file:'||document.documentElement.dataset.portable){$('health').textContent='本地离线版 / 备份与恢复';$('report').textContent='游戏及全部素材已内置。本地文件存档可能随浏览器或文件位置改变，请导出备份。';return}
  if(!isSecureContext||!navigator.serviceWorker)throw Error('需要可信 HTTPS。请在可信 HTTPS 地址中打开。')
  reg=await navigator.serviceWorker.register('./worker.js',{updateViaCache:'none'})
- if(!reg.active)await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,5000))])
- let c=await caches.open('shiguang-06-2'),html=await c.match('./'),m=await c.match('./game.webmanifest')
+ if(!reg.active||!navigator.serviceWorker.controller){
+  const ready=navigator.serviceWorker.ready.then(()=>navigator.serviceWorker.controller||new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true})))
+  await Promise.race([ready,new Promise(r=>setTimeout(r,18000))])
+ }
+ let c=await caches.open('shiguang-06-3'),html=await c.match('./'),m=await c.match('./game.webmanifest')
  let extras=await Promise.all(["click.mp3", "hill.webp", "icon.png", "icon192.png", "night.webp", "rail.webp", "sea.mp3", "win.mp3"].map(k=>c.match('./'+k)))
- ok=!!(extras.every(Boolean)&&navigator.serviceWorker.controller&&html&&m&&(await html.text()).includes('data-release="06-2"')&&(await m.json()).name==='拾光拼图')
+ ok=!!(extras.every(Boolean)&&navigator.serviceWorker.controller&&html&&m&&(await html.text()).includes('data-release="06-3"')&&(await m.json()).name==='拾光拼图')
  if(reg.waiting)rows.push('新版本可用，点检查更新应用。')
  if(!ok)rows.push('尚未确认启动缓存，联网刷新后重新检查。')
  }catch(e){rows.push('离线启动未就绪。'+e.message)}
@@ -420,6 +466,7 @@ async function checkOffline(manual=false){
  rows.push('本地存储 '+(verified?(manual?'读取检查通过':'已连接'):'待检查')+' · 图库 '+keys('p').length+' 张 · '+keys('g').length+' 局')
  $('health').textContent=(ok&&verified?'已缓存 · 请断网试开':'离线待确认')+' / 备份与恢复'
  $('report').textContent=rows.join('\n')
+ document.dispatchEvent(new CustomEvent('game-cache',{detail:ok&&verified}))
 }
 async function manualUpdate(){
  try{if(location.protocol==='file:'||document.documentElement.dataset.portable)return tip('请从发布页下载新版');if(!reg)await checkOffline();if(!reg)return
@@ -430,6 +477,7 @@ async function manualUpdate(){
  else if(!reg.waiting)tip('暂无可应用的更新')
  }catch{tip('更新检查失败，保留现有版本')}
 }
+navigator.serviceWorker?.addEventListener('controllerchange',()=>setTimeout(()=>checkOffline(),300))
 setTimeout(()=>checkOffline(),450)
 
 album.ontoggle=()=>album.open&&showAlbum()
@@ -931,4 +979,55 @@ function eraseGame(){
 let pendingInstall
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e;$('install').hidden=false})
 async function installApp(){if(!pendingInstall)return;await pendingInstall.prompt();pendingInstall=null;$('install').hidden=true}
+// mobile-guide
+;(()=>{
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)
+ const android=/Android/i.test(ua),wx=/MicroMessenger/i.test(ua)
+ const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches
+ const guide=$('pocket'),title=$('pocketTitle')
+ if(location.protocol!=='https:'||!(ios||android||wx))return
+ const needsBrowser=wx||(ios&&(!/Safari\//i.test(ua)||/CriOS|FxiOS|EdgiOS/i.test(ua)))
+ const browser=ios?'Safari':'Chrome'
+ const shareURL=new URL('./#phone',location.href).href
+ guide.hidden=false
+ if(installed){
+  $('fromHome').hidden=false
+  $('afterAdd').hidden=true
+  title.textContent='正在检查离线素材…'
+  $('cacheRetry').onclick=()=>checkOffline(true)
+  document.addEventListener('game-cache',e=>{
+   const ready=e.detail
+   title.textContent=ready?'已缓存 · 可以断网试开':'离线未就绪 · 点此检查'
+   $('cacheInfo').textContent=ready?'游戏和内置素材已缓存。打开飞行模式，关闭游戏后再从主屏幕打开试试。云端照片需提前下载。':'请保持联网，稍后点「重新检查」。仍未就绪时，关闭游戏后从主屏幕重新打开。'
+  })
+  return
+ }
+ if(needsBrowser){
+  title.textContent=wx?'从微信添加到手机桌面':'用 Safari 添加到主屏幕'
+  $('fromChat').hidden=false
+  $('chatMenu').textContent=wx?'点微信右上角「…」↗，选「在浏览器中打开」。进入 '+browser+' 后，点「添加到主屏幕，离线玩」看下一步。':'请用 Safari 打开游戏，再点「添加到主屏幕，离线玩」。'
+  $('copyHint').textContent=(wx?'找不到，或打开的不是 '+browser+'？':'')+'复制链接，打开 '+browser+'，粘贴到地址栏并前往。'
+  $('copyGame').onclick=async()=>{
+   const field=$('copyField')
+   try{
+    await navigator.clipboard.writeText(shareURL)
+    $('copyState').textContent='已复制。请到 '+browser+' 地址栏粘贴并打开。'
+    field.hidden=true
+   }catch{
+    field.value=shareURL;field.hidden=false;field.focus();field.select()
+    $('copyState').textContent='请长按下方网址复制，再到 '+browser+' 打开。'
+   }
+  }
+  $('afterAdd').textContent='现在也可以直接玩。想保留进度，建议先添加到主屏幕，再从图标进入。'
+ }else{
+  $('appleSteps').hidden=!ios
+  $('androidSteps').hidden=ios
+  window.addEventListener('beforeinstallprompt',()=>{$('nativeInstall').hidden=false})
+  $('nativeInstall').onclick=async()=>{await installApp();$('nativeInstall').hidden=true}
+  window.addEventListener('appinstalled',()=>{guide.open=false;title.textContent='已添加 · 请从主屏幕打开';$('nativeInstall').hidden=true})
+ }
+ guide.open=needsBrowser||location.hash==='#phone'
+ window.addEventListener('hashchange',()=>{if(location.hash==='#phone')guide.open=true})
+})()
+// end-mobile-guide
 </script></html>

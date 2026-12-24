@@ -6,7 +6,8 @@ def render(out):
  out.mkdir(parents=True,exist_ok=True)
  for f in 'package.json main.cjs preload.cjs library.cjs'.split():shutil.copy(src/f,out/f)
  for f in 'icon.png hill.webp rail.webp night.webp win.mp3 click.mp3 sea.mp3'.split():shutil.copy(docs/f,out/f)
- s=(docs/'index.html').read_text().replace('06-2','06-1')
+ s=(docs/'index.html').read_text().replace('06-3','06-1')
+ s=re.sub(r'\n<!--mobile-guide-->.*?<!--/mobile-guide-->|// mobile-guide.*?// end-mobile-guide\n','',s,flags=re.S)
  s=re.sub(r'<a href="https://github.com/[^>]+>Windows / Mac 桌面版</a>','',s)
  def section(a,b,t):
   nonlocal s
