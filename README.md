@@ -1,10 +1,20 @@
 # 拾光拼图 · Shiguang Puzzle
 
+## [🍎 iPhone / iPad · 点这里直接玩](https://huangjincheng888.github.io/shiguang-puzzle/)
+
+## [🤖 安卓手机 / 平板 · 点这里直接玩](https://huangjincheng888.github.io/shiguang-puzzle/)
+
+两个入口打开同一款游戏，自动适配屏幕。**免登录、免安装、无广告**。若在微信或 GitHub 内打不开，请用 Safari（苹果）或 Chrome（安卓）打开。
+
+**想玩自己的老照片？** 点「我的照片」→「从文件夹盲拼」，选 24 或 48 片。手机不支持选文件夹时，点「导入照片」多选几张，再点「私人库盲抽」。照片在设备上处理，不上传。
+
+**想断网玩？** 首次联网打开后，苹果用 Safari「分享 → 添加到主屏幕」，安卓用 Chrome 菜单「安装应用」或「添加到主屏幕」。从主屏幕打开一次，进入「离线与备份」检查缓存，再开飞行模式重开验证。
+
+> 老玩家换到 GitHub 地址后，旧存档不会自动出现。请先在原网址「离线与备份」导出完整备份，再到新地址导入。备份含私人照片，请勿公开分享。
+
+[Windows 和 Mac 下载](https://github.com/huangjincheng888/shiguang-puzzle/releases/tag/v0.6.1) · [隐私条款](#privacy) · [桌面版源码](desktop/)
+
 **如果把十年前的一张照片打散，你拼到第几片，才会认出那一天？**
-
-[在线试玩](https://shiguang-puzzle-mh762.slatebrioche256.chatgpt.site) · [桌面版下载与校验](https://github.com/huangjincheng888/shiguang-puzzle/releases/tag/v0.6.1) · [桌面版源码](desktop/)
-
-传统单机拼图。没有游戏账号、实名认证、广告、内购或连续签到。可以玩内置插画，也可以把自己的相册变成一叠只属于你的盲盒。
 
 ## Windows 和 Mac 独立桌面版 · V0.6.1
 
@@ -44,6 +54,8 @@
 | 拼图馆 → 随机盲拼 | 仅从内置旅行画册抽图 | 不读取私人文件 |
 
 同一张照片如有多份文件，仍可能重复。目录选择不可用时可多选图片。优先使用设备本地的 JPEG、PNG 或 WebP。其他格式依赖当前浏览器的解码能力。盲盒隐藏完整预览和文件名，碎片、辅助提示及已完成的存档仍能透露画面。
+
+<a id="privacy"></a>
 
 ### 隐私条款 · 哪些资料留在设备上
 
