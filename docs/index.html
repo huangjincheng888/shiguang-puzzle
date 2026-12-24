@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN data-release="06-3"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta http-equiv=Content-Security-Policy content="default-src 'self'; img-src 'self' blob: data:; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; object-src 'none'; form-action 'none'"><meta name="apple-mobile-web-app-title" content="拾光拼图"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7f3e9"><link rel="manifest" href="./game.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel=icon href="icon.png"><title>拾光拼图</title>
+<!doctype html><html lang=zh-CN data-release="06-4"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta http-equiv=Content-Security-Policy content="default-src 'self'; img-src 'self' blob: data:; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; object-src 'none'; form-action 'none'"><meta name="apple-mobile-web-app-title" content="拾光拼图"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7f3e9"><link rel="manifest" href="./game.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel=icon href="icon.png"><title>拾光拼图</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f7f3e9;color:#233f3c;font:15px system-ui;overscroll-behavior:none}main{max-width:660px;margin:auto;padding: max(20px,env(safe-area-inset-top)) 20px 40px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2{font: bold 26px Georgia,serif;letter-spacing:3px;margin:8px 0}small,p{color:#657773;font-size:13px;line-height:1.6}button,select,label{border:1px solid #d7dbd1;border-radius:14px;background:#fffcf5;color:inherit;font:inherit;cursor:pointer;padding:12px;display:inline-block;text-align:center;touch-action:manipulation}button:active,label:active{transform:scale(.97)}.primary{background:#184d47;color:white;border:none}.wide{width:100%;margin-top:10px;padding:16px;font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}figure{position:relative;margin:20px 0;border-radius:22px;overflow:hidden;background:#163c40;color:white}figure canvas{width:100%;display:block}figcaption{position:absolute;bottom:0;width:100%;padding:34px 20px 18px;background:linear-gradient(transparent,#102f35d9)}figcaption button{border:0;border-radius:30px;color:#204b47}summary{padding:16px 0;cursor:pointer;font-weight:600}details{border-top:1px solid #ddd9cd;margin-top:16px}#play{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}[hidden]{display:none!important}nav{padding:9px;justify-content:space-evenly;flex-wrap:wrap}nav button,nav select{padding:9px;font-size:14px}#board{flex:1;min-height:0;width:100%;touch-action:none;background:#cedbd2;background-image:radial-gradient(#244d4420 .8px,transparent .9px);background-size:14px 14px}#tray{display:flex;overflow-x:auto;background:#fffaf1;padding:6px;min-height:88px;gap:6px}#tray canvas{width:78px;height:78px;flex:none;touch-action:pan-x}#toast{position:fixed;bottom:22%;left:50%;transform:translateX(-50%);border-radius:18px;padding:12px 16px;background:#173b39;color:white;pointer-events:none;width:max-content;max-width:92vw}dialog{border:0;border-radius:20px;width:min(92%,500px);color:inherit;background:#faf6ef}dialog::backdrop{background:#112d2dc4}#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#photos img{width:100%;height:90px;object-fit:cover;border-radius:9px}#photos button{padding:5px;font-size:13px}#gallery button{width:100%;margin:4px 0}b{color:#b04c31}
 body.gaming{position:fixed;inset:0;overflow:hidden;touch-action:manipulation}
@@ -213,6 +213,59 @@ main#home{padding-left:18px;padding-right:18px}
 </div>
 </div></details>
 <!--/mobile-guide-->
+<!--memories-->
+<style>
+#memory{position:relative;isolation:isolate;margin:0 0 24px;background:radial-gradient(ellipse at 100% 5%,#34796d,transparent 70%),#103f3d;color:#fff8e8;border-radius:22px;padding:25px 28px;overflow:hidden}
+#memory h2{color:#fff8e8;font:700 clamp(22px,4.2vw,32px)/1.3 "Songti SC",serif;letter-spacing:1px;margin:8px 0}
+#memory p{color:#e1eee4;margin:0 0 15px;max-width:75%;font-size:14px}
+#memory .stamp{color:#ffda91;font-size:13px;font-weight:650;letter-spacing:2px}
+#memory .back{position:absolute;top:17%;right:8%;width:115px;aspect-ratio:.84;transform:rotate(12deg);border:8px solid #fff4d9;border-bottom-width:22px;border-radius:4px;box-shadow:-10px 7px #bd754b,-18px 14px #eac68c,0 15px 20px #142e2e66;background:radial-gradient(circle at 68% 30%,#ffe292 0 11%,transparent 12%),linear-gradient(155deg,transparent 55%,#266a62 56%),linear-gradient(30deg,#67998b 48%,#ebb18d 49%);z-index:-1}
+#memory .back:after{content:'?';position:absolute;bottom:-19%;right:-22%;font:italic bold 24px/1.6 Georgia;background:#ffcf75;color:#153e3d;border-radius:50%;width:1.6em;text-align:center;transform:rotate(-12deg)}
+#memory .choice{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#memory button{background:none;color:#fffaec;border:1px solid #fffaec60;font-size:14px;padding:10px 14px;min-height:42px}
+#memory button[aria-pressed=true]{background:#fff4d9;color:#154c46}
+#memory #oldDraw{background:#ffd084;color:#143d38;font-size:16px;font-weight:700;border:none;min-width:190px}
+#memory #oldOptions{border:none;text-decoration:underline;text-underline-offset:4px;padding:8px 0;margin-left:8px}
+#sources p{margin:6px 0 12px;font-size:14px}
+#sources .wide{margin-top:6px;padding:13px}
+#sources .fine{font-size:13px}
+#bagMessage{color:var(--teal);display:block;line-height:1.6}
+@media(max-width:740px){
+ #memory{padding:18px 16px 12px;margin-bottom:18px;border-radius:17px}
+ #memory .back{width:15%;right:7%;top:15%;border-width:4px;border-bottom-width:12px;box-shadow:-5px 4px #bd754b,-10px 8px #eac68c}
+ #memory .back:after{font-size:17px}
+ #memory p{font-size:13px;margin-bottom:10px}
+ #memory h2{font-size:clamp(19px,5.4vw,24px);max-width:78%}
+ #memory #oldDraw{flex:1;min-width:112px;font-size:14px;padding:10px 6px}
+ #memory button{padding:9px}
+ #memory #oldOptions{margin:0;width:100%;min-height:34px;font-size:13px}
+}
+</style>
+<section id=memory>
+<div class=back aria-hidden=true></div>
+<div class=stamp>我的老照片 · 回忆盲盒</div>
+<h2>下一张，会是哪一天？</h2>
+<p id=oldHint>选一个照片文件夹，随机抽一张。<br>不看原图，拼到认出那一刻。</p>
+<div class=choice>
+<button id=old24 aria-label="24 片" onclick="level(24)">24 片</button>
+<button id=old48 aria-label="48 片" onclick="level(48)">48 片</button>
+<button id=oldDraw>选文件夹盲拼</button>
+<button id=oldOptions onclick="settings('sources')">更多方式 · 离线照片袋</button>
+</div></section>
+<dialog id=sources><header><h2>装一袋老照片</h2><button onclick="this.closest('dialog').close()" data-i=x aria-label="关闭"></button></header>
+<p>从「文件」选整个文件夹，不用逐张看。不会修改原图。照片袋只在本机保存缩小副本，离线也能抽。</p>
+<button class="wide primary" id=bagFolderButton>随机装入最多 20 张</button>
+<input type=file id=bagFolder webkitdirectory multiple hidden>
+<button class=wide id=usePack>打开照片袋文件（.sgp）</button><input type=file id=bagFile hidden>
+<small id=bagMessage role=status></small>
+<p class=fine>照片袋没有加密，请勿转发。未抽的照片不展示缩略图，抽过后可在「我的照片」里管理。不同批次可能抽到同一张。</p>
+<button class=wide id=oneFolder>从文件夹直接抽一张</button>
+<button class=wide id=fromLibrary>从已导入的私人库抽取</button>
+<button class=wide onclick="$('sources').close();go(1)">导入或管理我的照片</button>
+<button class=wide hidden id=emptyBag>清空未拆的照片</button>
+<p class=fine>iPhone 的「照片」相簿和「文件」文件夹不同。如果没有可选文件夹，可一次多选一批照片导入，以后从私人库盲抽。</p>
+</dialog>
+<!--/memories-->
 <div id=hero>
 <div id=picture><canvas id=poster width=1500 height=1000></canvas><canvas id=loosePic width=395 height=395></canvas><button class=glass data-i=expand onclick="see()" aria-label="查看插画"></button></div>
 <div id=aside>
@@ -221,7 +274,7 @@ main#home{padding-left:18px;padding-right:18px}
 <div class=row id=amt><b>拼图片数</b><button onclick="settings('newOpts')"><i data-i=sliders></i>玩法设置</button></div>
 <div id=levels><button onclick="level(12)">12</button><button onclick="level(24)">24</button><button onclick="level(48)">48</button><button onclick="level(100)">100</button><button id=more onclick="settings('newOpts')">更多</button></div>
 <button class="primary launch" onclick="beginPrint(false)"><i data-i=puzzle></i>开始拼图</button>
-<button id=blindStart onclick="beginPrint(true)"><i data-i=dice></i>随机盲拼</button>
+<button id=blindStart onclick="beginPrint(true)"><i data-i=dice></i>随机抽插画</button>
 </div></div>
 <div class="row heading"><h2>旅行画册</h2><button onclick="go(1)"><i data-i=image></i>用自己的照片拼</button></div>
 <div id=shelf></div></section>
@@ -237,7 +290,7 @@ main#home{padding-left:18px;padding-right:18px}
 
 </section>
 <section id=records class=page hidden><h2>拼图记录</h2><p id=empty>还没有拼图记录。开始一局后，进度会自动保存在这里。</p><section id=gallery></section></section>
-<footer><span>拾光拼图　v0.6.0</span><a href="https://github.com/huangjincheng888/shiguang-puzzle/releases/tag/v0.6.1" target="_blank" rel="noopener noreferrer">Windows / Mac 桌面版</a><button onclick="settings('prefs')">离线与备份</button><a download href="Shiguang-V0.6.0.zip">网页源码</a><button onclick="settings('rights')">隐私说明</button><button id=install hidden onclick="installApp()">安装游戏</button></footer>
+<footer><span>拾光拼图　v0.6.2</span><a href="https://github.com/huangjincheng888/shiguang-puzzle/releases/tag/v0.6.1" target="_blank" rel="noopener noreferrer">Windows / Mac 桌面版</a><button onclick="settings('prefs')">离线与备份</button><a href="https://github.com/huangjincheng888/shiguang-puzzle/tree/main/docs" target="_blank" rel="noopener noreferrer">网页源码</a><button onclick="settings('rights')">隐私说明</button><button id=install hidden onclick="installApp()">安装游戏</button></footer>
 <canvas id=art width=1440 height=940 hidden></canvas></main>
 <dialog id=newOpts><header><h2>新局设置</h2><button onclick="this.closest('dialog').close()" data-i=x aria-label="关闭"></button></header>
 <div class=row>拼图片数 <select id=n><option>12</option><option selected>24</option><option>48</option><option>100</option><option>200</option><option>300</option><option>500</option><option value="0">自定</option></select></div>
@@ -272,7 +325,7 @@ main#home{padding-left:18px;padding-right:18px}
 <dialog id=rights><header><h2>照片与隐私</h2><button onclick="this.closest('dialog').close()" data-i=x aria-label="关闭"></button></header>
 <p>拾光拼图没有游戏账号、广告、第三方统计或照片上传功能。在线访问和检查更新时，托管服务仍会收到常规网页请求。</p>
 <h3>从文件夹盲抽</h3><p>选取整个目录时，浏览器会把其中的文件列表交给本页，可能包括子目录。建议单独建一个可供游戏读取的文件夹。游戏只尝试解码被抽中的候选图片，保留适合拼图的副本与进度。关闭页面后重新选目录。选到云端文件时，系统可能先下载原件。</p>
-<h3>导入与删除</h3><p>导入照片会在本机保存副本和文件名。删除图库副本后，已开局的图片仍在拼图记录中。要清除所有本机数据，请在浏览器清除本网站数据，或使用下方按钮。导出的 .sgp 含未加密图片，须另行删除。盲盒只隐藏预览，不能替代加密或屏幕锁。</p>
+<h3>导入与删除</h3><p>照片袋会保存缩小副本，不记录原始文件名。普通导入会在本机保存副本和文件名。删除图库副本后，已开局的图片仍在拼图记录中。要清除所有本机数据，请在浏览器清除本网站数据，或使用下方按钮。导出的 .sgp 含未加密图片，须另行删除。盲盒只隐藏预览，不能替代加密或屏幕锁。</p>
 <button class=wide onclick="eraseGame()">清除游戏存档、图库和偏好</button></dialog>
 <section hidden id=play>
 <nav><button onclick="leave()">主页</button><strong id=count></strong><select id=hint onchange="guide()" aria-label="提示"></select><button onclick="focusBoard()" id=focusBtn>放大</button><button id=toggle onclick="tray.hidden=!tray.hidden;this.textContent=tray.hidden?'展开':'收盘';resizeBoard()">收盘</button><button aria-label="工具" onclick="panel()">•••</button></nav>
@@ -360,9 +413,17 @@ for(let k of keys('g').sort((a,b)=>mem.get(b).time-mem.get(a).time)){
 let g=mem.get(k),d=document.createElement('div');d.className='row'
 d.append(button((g.done?'已完成':g.blind?'盲盒':g.title||'经典')+' · '+g.p.length+' 片 · '+progress(g)+'　'+new Date(g.time).toLocaleDateString('zh-CN'),()=>openGame(g)),button('×',()=>{if(confirm('删除这一局和它的存档？')){if(mem.get('recent')?.key===k)store('recent');store(k);refresh()}}));d.lastChild.style.width='42px';gallery.append(d)}
 $('local').textContent='私人库盲抽 · '+keys('p').length
+if(typeof updateMemory==='function')updateMemory()
 if(album.open)showAlbum()
 }
-async function decode(blob){let a=new Image,url=URL.createObjectURL(blob);a.src=url;try{await a.decode();return a}finally{URL.revokeObjectURL(url)}}
+async function decode(blob){let a=new Image,url=URL.createObjectURL(blob);let timer
+ try{
+  await new Promise((ok,no)=>{
+   timer=setTimeout(()=>no(Error('图片读取超时')),30000)
+   a.onload=ok;a.onerror=()=>no(Error('图片无法读取'));a.src=url
+  })
+  return a
+ }finally{clearTimeout(timer);a.onload=a.onerror=null;URL.revokeObjectURL(url)}}
 async function resize(file){let a=await decode(file),z=Math.min(1,1920/Math.max(a.width,a.height)),c=cv(Math.max(1,a.width*z),Math.max(1,a.height*z));ctx(c).drawImage(a,0,0,c.width,c.height);return jpeg(c)}
 function jpeg(c){return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.91))}
 let editKey,angle=0,sourceImage,reg
@@ -374,6 +435,7 @@ function showAlbum(){
  photos.replaceChildren()
  for(let k of keys('p')){
  let meta=info(k)
+ if(meta.sealed===true)continue
  if(tag.value&&meta.cat!==tag.value||$('favs').checked&&!meta.star)continue
  let d=document.createElement('div'),a=new Image,url=URL.createObjectURL(mem.get(k))
  a.onload=a.onerror=()=>URL.revokeObjectURL(url);a.src=url;a.onclick=()=>start(mem.get(k),false,false,k)
@@ -417,12 +479,13 @@ function validGame(g){
  let L=g.p?.length
  return Array.isArray(g.p)&&L>0&&L<=500&&Number.isInteger(g.C)&&Number.isInteger(g.R)&&g.C>0&&g.R>0&&g.C*g.R===L&&g.w>0&&g.h>0&&[g.w,g.h].every(Number.isFinite)&&Array.isArray(g.order)&&g.order.length===L&&new Set(g.order).size===L&&g.order.every(i=>Number.isInteger(i)&&i>=0&&i<L)&&g.p.every(q=>[q.dx,q.dy,q.x,q.y].every(Number.isFinite)&&Number.isInteger(q.id)&&q.id>=-1&&q.id<L&&[0,1,2,3].includes(q.rot??0)&&[q.r,q.b].every(t=>t==null||Array.isArray(t)&&t.length===2&&t.every(Number.isFinite)))&&(!g.boxes||Array.isArray(g.boxes)&&g.boxes.every(x=>typeof x==='string'))&&(!g.view||Array.isArray(g.view)&&g.view.every(Number.isFinite))
 }
-async function importPack(f){
+async function importPack(f,bagOnly=false){
  if(!db)throw Error('请等待本地存储就绪')
  let head=await f.slice(0,14).text(),n=Number(head.slice(4))
  if(!/^SG05\d{10}$/.test(head)||!n||n>100000000||n+14>=f.size)throw Error('无法识别的备份')
  let entries=JSON.parse(await f.slice(14,14+n).text()),cursor=14+n,list=[],map=new Map
  if(!Array.isArray(entries)||!entries.length)throw Error('空备份')
+ if(bagOnly&&(entries.length>20||!entries.every(a=>Array.isArray(a)&&a[0]?.[0]==='p'&&a[2]?.sealed===true)))throw Error('这不是照片袋。普通备份请在「离线与备份」中恢复。')
  for(let [k,size,v] of entries){
  if(typeof k!=='string'||!assetKey(k)||!Number.isSafeInteger(size)||size<1||cursor+size>f.size||!v||typeof v!=='object'||map.has(k))throw Error('备份内容损坏')
  let b=f.slice(cursor,cursor+=size,'image/jpeg'),a=await decode(b),j=k[0]+uid();map.set(k,j)
@@ -447,9 +510,9 @@ async function checkOffline(manual=false){
   const ready=navigator.serviceWorker.ready.then(()=>navigator.serviceWorker.controller||new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true})))
   await Promise.race([ready,new Promise(r=>setTimeout(r,18000))])
  }
- let c=await caches.open('shiguang-06-3'),html=await c.match('./'),m=await c.match('./game.webmanifest')
+ let c=await caches.open('shiguang-06-4'),html=await c.match('./'),m=await c.match('./game.webmanifest')
  let extras=await Promise.all(["click.mp3", "hill.webp", "icon.png", "icon192.png", "night.webp", "rail.webp", "sea.mp3", "win.mp3"].map(k=>c.match('./'+k)))
- ok=!!(extras.every(Boolean)&&navigator.serviceWorker.controller&&html&&m&&(await html.text()).includes('data-release="06-3"')&&(await m.json()).name==='拾光拼图')
+ ok=!!(extras.every(Boolean)&&navigator.serviceWorker.controller&&html&&m&&(await html.text()).includes('data-release="06-4"')&&(await m.json()).name==='拾光拼图')
  if(reg.waiting)rows.push('新版本可用，点检查更新应用。')
  if(!ok)rows.push('尚未确认启动缓存，联网刷新后重新检查。')
  }catch(e){rows.push('离线启动未就绪。'+e.message)}
@@ -493,6 +556,84 @@ $('reserve').onchange=async e=>{
  statusText.textContent='已预抽 '+made+' 局'
  }}finally{busy=false;refresh();tip('已预抽 '+made+' 局，请看拼图记录')}
 }
+// memories
+const sealedKeys=()=>keys('p').filter(k=>info(k).sealed===true)
+function updateMemory(){
+ const sealed=sealedKeys().length,count=keys('p').length
+ for(const size of [24,48])$('old'+size).setAttribute('aria-pressed',String(+n.value===size))
+ $('oldDraw').textContent=sealed?'拆一张老照片':queue.length?'再抽一张':count?'抽一张老照片':'选文件夹盲拼'
+ $('oldHint').textContent=sealed?'照片袋里还藏着 '+sealed+' 张。拼完才揭晓。':queue.length?'这个文件夹还剩 '+queue.length+' 张，接着抽吧。':count?'从本机私人图库随机抽取。拼完才揭晓。':'选一个照片文件夹，随机抽一张。不看原图，拼到认出那一刻。'
+ $('emptyBag').hidden=!sealed
+ $('fromLibrary').hidden=!count
+}
+function requestFolder(){
+ if(!('webkitdirectory' in folder))return note('请先导入一批照片','当前浏览器不支持选择整个文件夹。请打开「我的照片」多选导入，或使用离线照片袋。')
+ folder.click()
+}
+async function drawMemory(){
+ if(busy||G)return
+ const bag=sealedKeys()
+ if(!bag.length){
+  if(queue.length)return pick()
+  if(keys('p').length)return randomLocal()
+  return requestFolder()
+ }
+ busy=true
+ try{const k=rand(bag);await start(mem.get(k),true,false,k)}catch{tip('这张照片无法打开，请重新导入')}
+ finally{busy=false;updateMemory()}
+}
+$('oldDraw').onclick=drawMemory
+$('oneFolder').onclick=()=>{$('sources').close();requestFolder()}
+$('fromLibrary').onclick=()=>{$('sources').close();randomLocal()}
+$('emptyBag').onclick=()=>{
+ if(busy||!confirm('移除还没拆开的照片副本？不会删除原图或已开局的照片。'))return
+ for(const k of sealedKeys()){store(k);store('m'+k)}
+ $('bagMessage').textContent='已清空未拆照片';refresh()
+}
+$('bagFolderButton').onclick=()=>{
+ if(!('webkitdirectory' in folder))return $('bagMessage').textContent='当前浏览器不支持选文件夹，可以打开照片袋文件。'
+ $('bagFolder').click()
+}
+$('usePack').onclick=()=>$('bagFile').click()
+async function loadBag(fn){
+ const msg=$('bagMessage')
+ if(!db||busy){msg.textContent='请等待本机存储就绪';return}
+ busy=true
+ try{
+  const before=sealedKeys().length
+  await fn(msg)
+  const delta=sealedKeys().length-before
+  msg.textContent='新装入 '+delta+' 张，已保存在本机'
+  refresh()
+  if($('sources').open)$('sources').close()
+  tip(msg.textContent)
+ }catch(e){msg.textContent=e.message||'装入失败，请检查可用空间'}
+ finally{busy=false}
+}
+$('bagFolder').onchange=e=>{
+ const list=[...e.target.files].filter(f=>/\.(jpe?g|png|webp|avif|heic|heif|gif)$/i.test(f.name))
+ e.target.value=''
+ loadBag(async msg=>{
+  const items=[]
+  while(list.length&&items.length<20){
+   const i=Math.floor(Math.random()*list.length),f=list[i];list[i]=list.at(-1);list.pop()
+   msg.textContent='正在装入第 '+(items.length+1)+' 张…'
+   try{items.push(['p'+uid(),await resize(f)])}catch{}
+  }
+  if(!items.length)throw Error('没找到可读取的照片。请检查文件夹或改用 JPEG 照片。')
+  await new Promise((ok,no)=>{
+   const t=db.transaction('all','readwrite'),a=t.objectStore('all')
+   t.oncomplete=ok;t.onabort=()=>no(Error('保存失败，请检查手机剩余空间'))
+   for(const [k,b] of items){a.add(b,k);a.add({sealed:true},'m'+k)}
+  })
+  for(const [k,b] of items){mem.set(k,b);mem.set('m'+k,{sealed:true})}
+ })
+}
+$('bagFile').onchange=e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(file)loadBag(async msg=>{msg.textContent='正在检查照片袋…';await importPack(file,true)})
+}
+// end-memories
 let last
 function randomLocal(){let arr=keys('p');if(!arr.length)return tip('请先导入照片');last=rand(arr.length>1?arr.filter(k=>k!==last):arr);start(mem.get(last),true,false,last)}
 let customN=36
@@ -510,6 +651,7 @@ let R=N/C,w=a.width/C,h=a.height/R,tab=()=>[(Math.random()>.5?1:-1)*(style===1?.
 let p=Array.from({length:N},(_,i)=>({x:i%C*w,y:Math.floor(i/C)*h,id:i,rot:rotate?Math.floor(Math.random()*4):0,dx:0,dy:0,t:true,r:i%C===C-1?null:tab(),b:i>=N-C?null:tab()}))
 let order=p.map((_,i)=>i);for(let i=N-1;i;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
 let g={photo,title,style,rotate,mode:$('mode').selectedIndex,hard:$('hard').checked,boxes:[],blob,blind,C,R,w,h,p,order,key:'g'+uid(),time:Date.now()};store(g.key,g);if(!hold)await openGame(g)
+if(photo&&info(photo).sealed===true)store('m'+photo,{...info(photo),sealed:false})
 }
 function path(i){
 let {p,w,h,C}=G,q=p[i],a=new Path2D,m=Math.min(w,h);a.moveTo(q.x,q.y)
@@ -909,11 +1051,12 @@ function go(j){
  window.scrollTo(0,0)
 }
 function updateLevel(){
+ if(typeof updateMemory==='function')updateMemory()
  for(let el of $('levels').children)el.classList.toggle('active',el.id==='more'?![12,24,48,100].includes(+n.value):el.textContent===n.value)
  $('more').textContent=$('more').classList.contains('active')?(+n.value||customN):'更多'
  document.querySelector('.pieces').textContent='新局设置　'+(+n.value||customN)+' 片'
 }
-function level(j){n.value=j;updateLevel()}
+function level(j){n.value=j;if(j===24||j===48)opt('quickSize',j);updateLevel()}
 n.addEventListener('change',updateLevel)
 function paintPoster(a){
  let poster=$('poster'),c=ctx(poster),m=ctx($('loosePic')),old=G
@@ -967,7 +1110,7 @@ function animateDrop(i,dx,dy,matched){
  let a=anim;function step(t){if(a!==anim||!G)return;if(t-a.time>=145)anim=null;else requestAnimationFrame(step);draw()}
  requestAnimationFrame(step)
 }
-go(0);level(24);choose(0)
+go(0);level([24,48].includes(preferences.quickSize)?preferences.quickSize:24);choose(0)
 function eraseGame(){
  if(!db||busy||G)return tip('请返回首页并等待本地存储就绪')
  if(!confirm('永久清除当前游戏的全部本地存档、快照、图库副本和偏好？原照片与已导出的备份不受影响。'))return
