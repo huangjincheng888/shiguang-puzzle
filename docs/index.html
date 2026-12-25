@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN data-release="06-4"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta http-equiv=Content-Security-Policy content="default-src 'self'; img-src 'self' blob: data:; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; object-src 'none'; form-action 'none'"><meta name="apple-mobile-web-app-title" content="拾光拼图"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7f3e9"><link rel="manifest" href="./game.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel=icon href="icon.png"><title>拾光拼图</title>
+<!doctype html><html lang=zh-CN data-release="07-1"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta http-equiv=Content-Security-Policy content="default-src 'self'; img-src 'self' blob: data:; script-src 'unsafe-inline'; worker-src 'self'; media-src 'self' data:; connect-src 'self'; style-src 'unsafe-inline'; object-src 'none'; form-action 'none'"><meta name="apple-mobile-web-app-title" content="拾光拼图"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7f3e9"><link rel="manifest" href="./game.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel=icon href="icon.png"><title>拾光拼图</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f7f3e9;color:#233f3c;font:15px system-ui;overscroll-behavior:none}main{max-width:660px;margin:auto;padding: max(20px,env(safe-area-inset-top)) 20px 40px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2{font: bold 26px Georgia,serif;letter-spacing:3px;margin:8px 0}small,p{color:#657773;font-size:13px;line-height:1.6}button,select,label{border:1px solid #d7dbd1;border-radius:14px;background:#fffcf5;color:inherit;font:inherit;cursor:pointer;padding:12px;display:inline-block;text-align:center;touch-action:manipulation}button:active,label:active{transform:scale(.97)}.primary{background:#184d47;color:white;border:none}.wide{width:100%;margin-top:10px;padding:16px;font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}figure{position:relative;margin:20px 0;border-radius:22px;overflow:hidden;background:#163c40;color:white}figure canvas{width:100%;display:block}figcaption{position:absolute;bottom:0;width:100%;padding:34px 20px 18px;background:linear-gradient(transparent,#102f35d9)}figcaption button{border:0;border-radius:30px;color:#204b47}summary{padding:16px 0;cursor:pointer;font-weight:600}details{border-top:1px solid #ddd9cd;margin-top:16px}#play{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}[hidden]{display:none!important}nav{padding:9px;justify-content:space-evenly;flex-wrap:wrap}nav button,nav select{padding:9px;font-size:14px}#board{flex:1;min-height:0;width:100%;touch-action:none;background:#cedbd2;background-image:radial-gradient(#244d4420 .8px,transparent .9px);background-size:14px 14px}#tray{display:flex;overflow-x:auto;background:#fffaf1;padding:6px;min-height:88px;gap:6px}#tray canvas{width:78px;height:78px;flex:none;touch-action:pan-x}#toast{position:fixed;bottom:22%;left:50%;transform:translateX(-50%);border-radius:18px;padding:12px 16px;background:#173b39;color:white;pointer-events:none;width:max-content;max-width:92vw}dialog{border:0;border-radius:20px;width:min(92%,500px);color:inherit;background:#faf6ef}dialog::backdrop{background:#112d2dc4}#photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#photos img{width:100%;height:90px;object-fit:cover;border-radius:9px}#photos button{padding:5px;font-size:13px}#gallery button{width:100%;margin:4px 0}b{color:#b04c31}
 body.gaming{position:fixed;inset:0;overflow:hidden;touch-action:manipulation}
@@ -143,6 +143,9 @@ input{accent-color:var(--teal)}
 #play.minimal nav,#play.minimal #ref{display:none}
 #returnBar{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));opacity:.77;z-index:4}
 #finish{max-width:350px;text-align:center}#finish .kicker{justify-content:center;margin:2px 0 12px}
+#theatre{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#101414;overflow:hidden;animation:none;transform:none}
+#cinema{display:block;width:100%;height:100%;touch-action:none;outline:none;user-select:none}
+#another{margin-top:12px}
 #finish h2{font-size:32px}
 #tools header{background:var(--paper)}
 @media(max-width:920px){#hero{gap:4%;grid-template-columns:1.6fr 1fr}#aside{padding:0}#workTitle{font-size:34px}#legend{font-size:14px}#amt{margin:14px 0 9px}#levels{gap:5px}.launch{margin-top:15px;height:48px}.top{height:78px;margin-bottom:25px}#shelf{gap:15px}}
@@ -290,7 +293,7 @@ main#home{padding-left:18px;padding-right:18px}
 
 </section>
 <section id=records class=page hidden><h2>拼图记录</h2><p id=empty>还没有拼图记录。开始一局后，进度会自动保存在这里。</p><section id=gallery></section></section>
-<footer><span>拾光拼图　v0.6.2</span><a href="https://github.com/huangjincheng888/shiguang-puzzle/releases/tag/v0.6.1" target="_blank" rel="noopener noreferrer">Windows / Mac 桌面版</a><button onclick="settings('prefs')">离线与备份</button><a href="https://github.com/huangjincheng888/shiguang-puzzle/tree/main/docs" target="_blank" rel="noopener noreferrer">网页源码</a><button onclick="settings('rights')">隐私说明</button><button id=install hidden onclick="installApp()">安装游戏</button></footer>
+<footer><span>拾光拼图　v0.7.0</span><a href="https://github.com/huangjincheng888/shiguang-puzzle/releases/tag/v0.6.1" target="_blank" rel="noopener noreferrer">Windows / Mac 桌面版</a><button onclick="settings('prefs')">离线与备份</button><a href="https://github.com/huangjincheng888/shiguang-puzzle/tree/main/docs" target="_blank" rel="noopener noreferrer">网页源码</a><button onclick="settings('rights')">隐私说明</button><button id=install hidden onclick="installApp()">安装游戏</button></footer>
 <canvas id=art width=1440 height=940 hidden></canvas></main>
 <dialog id=newOpts><header><h2>新局设置</h2><button onclick="this.closest('dialog').close()" data-i=x aria-label="关闭"></button></header>
 <div class=row>拼图片数 <select id=n><option>12</option><option selected>24</option><option>48</option><option>100</option><option>200</option><option>300</option><option>500</option><option value="0">自定</option></select></div>
@@ -304,6 +307,8 @@ main#home{padding-left:18px;padding-right:18px}
 
 <button onclick="this.closest('dialog').close()" class="primary wide">完成</button></dialog>
 <dialog id=prefs><header><h2>设置</h2><button onclick="this.closest('dialog').close()" data-i=x aria-label="关闭"></button></header>
+<label>通关特效 <select id=ending onchange="opt('ending',this.value)"><option value=echo>时光回响</option><option value=quiet>静静重逢</option><option value=off>关闭</option></select></label>
+<p>轻点跳过动画，再点照片查看成绩。双指可放大。开启「减少动效」会直接显示照片。</p>
 <div id=appearance><h3>拼图桌面</h3><div id=themes></div>
 <div class=grid><label>自定义颜色 <input id=tint type=color value="#a4baaa" oninput="theme(this.value)"></label><label><input type=checkbox id=motion onchange="opt('still',this.checked)"> 减少动效</label></div></div>
 <details id=offline><summary id=health>离线检查与备份</summary>
@@ -320,7 +325,8 @@ main#home{padding-left:18px;padding-right:18px}
 <label class=wide>拼合与完成音效　<input id=sfx type=range value=55 oninput="opt('sfx',+this.value)" onchange="fx('click')"></label>
 <label class=wide>海浪声　<input id=surf type=range value=0 oninput="opt('surf',+this.value);ocean()"></label>
 <p>海浪声默认关闭。将滑块移到最左侧即可静音。</p></dialog>
-<dialog id=finish><div class=kicker>拼图完成</div><h2 id=finishName></h2><p id=summary></p><div class=grid><button onclick="doneView()">欣赏原图</button><button class=primary onclick="doneHome()">回到拼图馆</button></div></dialog>
+<dialog id=theatre aria-label="欣赏照片"><canvas id=cinema tabindex=0 aria-label="轻点跳过动画，再点查看成绩。双指可放大照片"></canvas></dialog>
+<dialog id=finish><div class=kicker>拼图完成</div><h2 id=finishName></h2><p id=summary></p><div class=grid><button onclick="doneView()">欣赏原图</button><button class=primary onclick="doneHome()">回到拼图馆</button></div><button hidden id=another class="wide primary" onclick="doneHome();drawMemory()">再拾一段时光</button></dialog>
 <button id=returnBar data-i=expand aria-label="退出沉浸" onclick="immerse(false)" hidden></button>
 <dialog id=rights><header><h2>照片与隐私</h2><button onclick="this.closest('dialog').close()" data-i=x aria-label="关闭"></button></header>
 <p>拾光拼图没有游戏账号、广告、第三方统计或照片上传功能。在线访问和检查更新时，托管服务仍会收到常规网页请求。</p>
@@ -510,9 +516,9 @@ async function checkOffline(manual=false){
   const ready=navigator.serviceWorker.ready.then(()=>navigator.serviceWorker.controller||new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true})))
   await Promise.race([ready,new Promise(r=>setTimeout(r,18000))])
  }
- let c=await caches.open('shiguang-06-4'),html=await c.match('./'),m=await c.match('./game.webmanifest')
+ let c=await caches.open('shiguang-07-1'),html=await c.match('./'),m=await c.match('./game.webmanifest')
  let extras=await Promise.all(["click.mp3", "hill.webp", "icon.png", "icon192.png", "night.webp", "rail.webp", "sea.mp3", "win.mp3"].map(k=>c.match('./'+k)))
- ok=!!(extras.every(Boolean)&&navigator.serviceWorker.controller&&html&&m&&(await html.text()).includes('data-release="06-4"')&&(await m.json()).name==='拾光拼图')
+ ok=!!(extras.every(Boolean)&&navigator.serviceWorker.controller&&html&&m&&(await html.text()).includes('data-release="07-1"')&&(await m.json()).name==='拾光拼图')
  if(reg.waiting)rows.push('新版本可用，点检查更新应用。')
  if(!ok)rows.push('尚未确认启动缓存，联网刷新后重新检查。')
  }catch(e){rows.push('离线启动未就绪。'+e.message)}
@@ -696,7 +702,7 @@ function recover(){
  if(!confirm('另存上次自动保留的进度？原局不会被替换。'))return
  let g={...r,key:'g'+uid(),time:Date.now()};store(g.key,g);refresh()
 }
-function leave(){clearTimeout(finishTimer);anim=null;immerse(false);clearTimeout(holdTimer);$('ref').hidden=true;if(refURL){URL.revokeObjectURL(refURL);refURL=''}historyReady=false;resetInput();document.body.classList.remove("gaming");document.body.removeAttribute("style");save();G=null;home.hidden=false;play.hidden=true;refresh()}
+function leave(){stopFilm();anim=null;immerse(false);clearTimeout(holdTimer);$('ref').hidden=true;if(refURL){URL.revokeObjectURL(refURL);refURL=''}historyReady=false;resetInput();document.body.classList.remove("gaming");document.body.removeAttribute("style");save();G=null;home.hidden=false;play.hidden=true;refresh()}
 function group(id){return G.p.filter(q=>q.id===id)}
 function move(id,x,y){for(let q of group(id)){q.dx=x;q.dy=y}}
 function front(id){G.order=[...G.order.filter(i=>G.p[i].id!==id),...G.order.filter(i=>G.p[i].id===id)]}
@@ -704,8 +710,11 @@ function snap(id){let anchor=G.p.findIndex(p=>p.id===id),origin=G.p[anchor],ox=o
 while(id!==-1){let a=group(id),q=a[0],target=Math.hypot(q.dx,q.dy)<limit?{dx:0,dy:0,id:-1}:null
 if(!target)for(let i=0;i<p.length;i++)if(p[i].id===id){let t=[i-C,i+C,i%C?i-1:-1,i%C<C-1?i+1:-1].map(j=>p[j]).find(b=>b&&!b.rot&&!b.t&&b.id!==id&&Math.hypot(q.dx-b.dx,q.dy-b.dy)<limit);if(t){target=t;break}}
 if(!target)break;move(id,target.dx,target.dy);id=target.id;a.forEach(b=>{b.id=id;b.lock=id!==-1&&!!target.lock});if(group(id).length===p.length){move(id,0,0);p.forEach(b=>b.id=-1);break}}
+let rank=p.reduce((n,q)=>Math.max(n,q.placed||0),0)
+for(let q of p)if(q.id===-1&&!q.placed&&q!==origin)q.placed=++rank
+if(origin&&origin.id===-1&&!origin.placed)origin.placed=++rank
 G.order.sort((a,b)=>(p[a].id!==-1)-(p[b].id!==-1))
-if(p.every(q=>q.id===-1)){tick();G.done=true;award();tray.hidden=true;$('toggle').textContent="展开";fit();celebrate()}else animateDrop(anchor,ox,oy,before!==progress(G));save();draw()}
+if(p.every(q=>q.id===-1)){tick();G.done=true;award();const initialBoard=board.getBoundingClientRect();tray.hidden=true;$('toggle').textContent="展开";fit();celebrate(initialBoard)}else animateDrop(anchor,ox,oy,before!==progress(G));save();draw()}
 function back(){recordMove();clearFilters();chosen=null;for(let q of G.p)if(loose(q))q.t=true;tray.hidden=false;renderTray();save();fit()}
 function scatter(){recordMove();chosen=null;pickPiece(null);if(!G.p.some(q=>q.t))return tip("托盘已空，可先收起散片");let {w,h,p}=G,k=0,L=Math.ceil(Math.sqrt(p.length*W*h/(H*w))),A=L*w*1.5,B=Math.ceil(p.length/L)*h*1.5;for(let i of G.order){let q=p[i];if(q.t&&matches(i)){q.t=false;q.dx=k%L*w*1.5-q.x;q.dy=img.height+h+Math.floor(k/L)*h*1.5-q.y;k++}}
 renderTray();save();S=.9*Math.min(W/Math.max(A,img.width),H/(B+img.height+h));X=W*.05;Y=H*.05;draw()}
@@ -969,7 +978,7 @@ function contains(c,i,x,y){
  for(let j=0;j<(q.rot||0);j++)[x,y]=[y,-x]
  return c.isPointInPath(paths[i],x+cx,y+cy)
 }
-function initRound(){lastTick=Date.now();
+function initRound(){for(let q of G.p)if(q.id===-1&&q.placed==null)q.placed=-1;lastTick=Date.now();
  historyReady=false;historyMoves=[];chosen=flash=null;findHole=false;colors=[]
  G.boxes??=[];G.mode??=0
  setBoxes();clearFilters();hand()
@@ -1009,8 +1018,8 @@ const prints=[
  ['hill.webp','雪山小屋','山野假日','穿过野花盛开的山坡，在湖边歇一会儿。'],
  [art.toDataURL('image/jpeg',.92),'山湖日暮','夕照帆影','最后一艘小船，载着晚霞慢慢靠岸。']
 ]
-let indexPrint=0,showing=null,tabHome=0,fxContext,finishTimer,anim=null
-const preferences={sfx:50,surf:0,still:matchMedia('(prefers-reduced-motion: reduce)').matches,table:'毛毡'}
+let indexPrint=0,showing=null,tabHome=0,fxContext,anim=null
+const preferences={ending:"echo",sfx:50,surf:0,still:matchMedia('(prefers-reduced-motion: reduce)').matches,table:'毛毡'}
 try{Object.assign(preferences,JSON.parse(localStorage.getItem('sg.options')||'{}'))}catch{}
 function opt(k,v){preferences[k]=v;try{localStorage.setItem('sg.options',JSON.stringify(preferences))}catch{}}
 const soundFiles={click:new Audio('click.mp3'),win:new Audio('win.mp3'),sea:new Audio('sea.mp3')}
@@ -1041,7 +1050,7 @@ for(let [key,bg] of Object.entries(textures)){
 }
 theme(preferences.table)
 function settings(k){
- $('motion').checked=preferences.still;$('sfx').value=preferences.sfx;$('surf').value=preferences.surf
+ $('ending').value=preferences.ending; $('motion').checked=preferences.still;$('sfx').value=preferences.sfx;$('surf').value=preferences.surf
  $(k).showModal();$(k).scrollTop=0
 }
 function go(j){
@@ -1092,16 +1101,124 @@ async function beginPrint(blind){
  catch(e){tip('图片暂时不可用，请检查离线缓存')}finally{busy=false}
 }
 function immerse(on){play.classList.toggle('minimal',on);$('returnBar').hidden=!on;if(G)resizeBoard()}
-function celebrate(){
- fx('win');let g=G
- if(!preferences.still)board.animate([{filter:'brightness(1)'},{filter:'brightness(1.13)'},{filter:'brightness(1)'}],630)
- clearTimeout(finishTimer)
- finishTimer=setTimeout(()=>{if(G!==g||!g.done||document.querySelector('dialog[open]'))return
- $('finishName').textContent=g.title||'拾回一段时光'
- $('summary').textContent=g.p.length+' 片　·　'+Math.floor((g.seconds||0)/60)+' 分 '+Math.floor((g.seconds||0)%60)+' 秒'
- settings('finish')},preferences.still?150:1000)
+const theatre=$('theatre'),screenPhoto=$('cinema'),film=screenPhoto.getContext('2d')
+let frameId=0,stillAt=0,scalePhoto=1,panX=0,panY=0,tapStart
+const fingers=new Map()
+function stopFilm(){
+ cancelAnimationFrame(frameId);frameId=0;fingers.clear();tapStart=null
+ theatre.close();screenPhoto.width=1;screenPhoto.height=1
 }
-function doneView(){$('finish').close();immerse(true)}
+function photoSize(){
+ let w=screenPhoto.clientWidth,h=screenPhoto.clientHeight
+ let d=Math.min(devicePixelRatio,3,Math.sqrt(5000000/(w*h)))
+ if(screenPhoto.width!==Math.round(w*d)||screenPhoto.height!==Math.round(h*d)){
+  screenPhoto.width=Math.round(w*d);screenPhoto.height=Math.round(h*d)
+ }
+ film.setTransform(d,0,0,d,0,0);film.clearRect(0,0,w,h)
+ return {w,h,s:Math.min(w/img.width,h/img.height)}
+}
+function showPhoto(){
+ cancelAnimationFrame(frameId);frameId=0;stillAt=performance.now()
+ scalePhoto=1;panX=panY=0;paintPhoto()
+}
+function paintPhoto(){
+ let {w,h,s}=photoSize(),a=img.width*s*scalePhoto,b=img.height*s*scalePhoto
+ const bound=(v,l)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,l/2))
+ panX=bound(panX,a-w);panY=bound(panY,b-h)
+ film.drawImage(img,(w-a)/2+panX,(h-b)/2+panY,a,b)
+}
+new ResizeObserver(()=>{if(theatre.open&&!frameId)paintPhoto()}).observe(screenPhoto)
+function celebrate(initialBoard){
+ fx('win');anim=null
+ let mode=preferences.still?'off':preferences.ending
+ theatre.showModal()
+
+ if(mode==='off')return showPhoto()
+ const full=mode==='echo',startTime=performance.now(),p=G.p
+ const order=p.map((q,i)=>i).filter(i=>p[i].placed>0).sort((a,b)=>p[a].placed-p[b].placed)
+ const last=p[order.at(-1)]||p[0],cx=last.x+G.w/2,cy=last.y+G.h/2
+ const radius=Math.hypot(Math.max(cx,img.width-cx),Math.max(cy,img.height-cy))
+ const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
+ const slots=new Map(order.map((i,j)=>[i,805+2600*Math.acos(1-2*j/Math.max(1,order.length-1))/Math.PI]))
+ const seams=new Path2D()
+ paths.forEach(path=>seams.addPath(path))
+ function render(now){
+  const t=now-startTime,end=full?5800:1500
+  if(t>=end)return showPhoto()
+  let {w,h,s}=photoSize(),c=film,z=smooth((t-(full?4230:200))/(end-(full?4230:200)))
+  const r=initialBoard,baseScale=Math.min(s*.92,r.width/img.width*.976,r.height/img.height*.976)
+  let k=baseScale+(s-baseScale)*z
+  if(full&&t<500)k*=1-.025*Math.sin(t*Math.PI/250)*(1-t/500)
+  c.save()
+  c.translate((r.left+r.width/2)*(1-z)+w*z/2,(r.top+r.height/2)*(1-z)+h*z/2)
+  c.scale(k,k);c.translate(-img.width/2,-img.height/2)
+  if(full&&t<3800){
+   c.globalAlpha=.13*smooth((t-475)/325)*(1-smooth((t-3350)/400))
+   c.drawImage(img,0,0);c.globalAlpha=1
+   for(let i=0;i<p.length;i++){
+    const q=p[i],due=slots.get(i)
+    let f=due===undefined?0:smooth((t-475)/325)*(1-smooth((t-due)/315))
+    if(f>=1)continue
+    c.save();c.globalAlpha=1-f
+    c.translate(f*(q.x+G.w/2-img.width/2)*.55,f*(q.y+G.h/2-img.height/2)*.55)
+    piece(c,i,k);c.restore()
+   }
+  }else{
+   c.drawImage(img,0,0)
+   let u=(t-(full?3800:0))/(full?1270:910)
+   if(u<1){
+    c.lineWidth=1.25/k
+    if(full){
+     let ring=c.createRadialGradient(cx,cy,0,cx,cy,radius*1.24)
+     ring.addColorStop(u*.80,'transparent')
+     ring.addColorStop(u*.80+.055,'#ffdb90')
+     ring.addColorStop(u*.80+.13,'#382113aa')
+     c.strokeStyle=ring;c.globalAlpha=1-smooth((u-.86)/.14)
+    }else{c.strokeStyle='#382113aa';c.globalAlpha=1-smooth(u)}
+    c.stroke(seams)
+   }
+  }
+  c.restore();frameId=requestAnimationFrame(render)
+ }
+ render(startTime)
+}
+function advanceFilm(){
+ if(frameId)return showPhoto()
+ if(performance.now()-stillAt<380||$('finish').open)return
+ $('finishName').textContent=G.title||'拾回一段时光'
+ $('summary').textContent=G.p.length+' 片　·　'+Math.floor((G.seconds||0)/60)+' 分 '+Math.floor((G.seconds||0)%60)+' 秒'
+ $('another').hidden=!(G.blind&&!G.title&&typeof drawMemory==='function')
+ settings('finish')
+}
+function touchPair(){
+ let [a,b]=fingers.values()
+ if(!b)return {...a,d:1}
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+screenPhoto.onpointerdown=e=>{
+ if(e.button!==0)return
+ screenPhoto.setPointerCapture(e.pointerId)
+ let point={x:e.clientX,y:e.clientY}
+ fingers.set(e.pointerId,point);tapStart=fingers.size===1?point:null
+}
+screenPhoto.onpointermove=e=>{
+ if(!fingers.has(e.pointerId))return
+ let a=touchPair();fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(tapStart&&Math.hypot(e.clientX-tapStart.x,e.clientY-tapStart.y)>7)tapStart=null
+ if(frameId)return
+ let b=touchPair(),next=Math.max(1,Math.min(8,scalePhoto*b.d/a.d))
+ panX+=(b.x-a.x)+(1-next/scalePhoto)*(a.x-screenPhoto.clientWidth/2-panX)
+ panY+=(b.y-a.y)+(1-next/scalePhoto)*(a.y-screenPhoto.clientHeight/2-panY)
+ scalePhoto=next;paintPhoto()
+}
+screenPhoto.onpointercancel=screenPhoto.onpointerup=e=>{
+ if(!fingers.delete(e.pointerId))return
+ if(tapStart&&e.type==='pointerup'&&Math.hypot(e.clientX-tapStart.x,e.clientY-tapStart.y)<=7)advanceFilm()
+ tapStart=null
+}
+theatre.oncancel=e=>{e.preventDefault();advanceFilm()}
+theatre.onkeydown=e=>{if(!e.repeat&&['Enter',' '].includes(e.key)){e.preventDefault();advanceFilm()}}
+function doneView(){$('finish').close();stillAt=performance.now()}
 function doneHome(){$('finish').close();leave();go(0)}
 function animateDrop(i,dx,dy,matched){
  if(matched)fx('click')

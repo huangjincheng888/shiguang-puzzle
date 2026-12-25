@@ -6,7 +6,7 @@ def render(out):
  out.mkdir(parents=True,exist_ok=True)
  for f in 'package.json main.cjs preload.cjs library.cjs'.split():shutil.copy(src/f,out/f)
  for f in 'icon.png hill.webp rail.webp night.webp win.mp3 click.mp3 sea.mp3'.split():shutil.copy(docs/f,out/f)
- s=(docs/'index.html').read_text().replace('06-4','06-1')
+ s=(docs/'index.html').read_text().replace('07-1','06-1')
  s=re.sub(r'<!--memories-->.*?<!--/memories-->\n|// memories\n.*?// end-memories\n','',s,flags=re.S)
  s=re.sub(r'<a href="https://github.com/[^>]+>网页源码</a>','',s)
  s=re.sub(r'\n<!--mobile-guide-->.*?<!--/mobile-guide-->|// mobile-guide.*?// end-mobile-guide\n','',s,flags=re.S)
@@ -22,7 +22,7 @@ def render(out):
  section('<section id=personal','<details id=album',(src/'photos.html').read_text())
  section('files.onchange=', 'let last\n',(src/'panel.js').read_text()+'\n')
  sub("folder=$('folder'),again=$('again'),",'')
- sub('v0.6.2','桌面版 v0.6.1')
+ sub('v0.7.0','桌面版 v0.6.1')
  sub("connect-src 'self'", "connect-src 'none'; frame-src 'none'; base-uri 'none'")
  s=re.sub('<a [^>]*download[^>]*>[^<]*</a>|<link rel="manifest"[^>]*>|<button onclick="manualUpdate.*?</button>','',s)
  section('async function checkOffline','album.ontoggle',"""function checkOffline(){

@@ -1,11 +1,11 @@
-const BUILD='shiguang-06-4',ROOT=self.registration.scope
+const BUILD='shiguang-07-1',ROOT=self.registration.scope
 const files=["./", "game.webmanifest", "click.mp3", "hill.webp", "icon.png", "icon192.png", "night.webp", "rail.webp", "sea.mp3", "win.mp3"]
 const url=p=>new URL(p,ROOT).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const responses=await Promise.all(files.map(async path=>{
   let r=await fetch(url(path),{cache:'no-store',redirect:'error'})
   if(!r.ok)throw Error('资源不可用')
-  if(path==='./'){if(!(await r.clone().text()).includes('data-release="06-4"'))throw Error('页面校验失败')}
+  if(path==='./'){if(!(await r.clone().text()).includes('data-release="07-1"'))throw Error('页面校验失败')}
   else if(path==='game.webmanifest'&&(await r.clone().json()).name!=='拾光拼图')throw Error('清单校验失败')
   return r
  }))
